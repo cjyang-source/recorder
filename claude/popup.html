@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <span class="title">Meeting Recorder</span>
+      <span class="status-dot" id="statusDot"></span>
+    </div>
+
+    <div class="timer" id="timer">00:00:00</div>
+
+    <button class="record-btn" id="recordBtn" disabled>
+      <span class="btn-icon" id="btnIcon">●</span>
+      <span id="btnLabel">녹음 시작</span>
+    </button>
+
+    <div class="notice" id="notice">미팅 페이지(Meet/Teams/Slack)에서만 녹음 가능합니다.</div>
+
+    <div class="divider"></div>
+
+    <div class="folder-section">
+      <div class="folder-label">저장 위치 (OneDrive)</div>
+      <div class="folder-path" id="folderPath">설정되지 않음</div>
+      <button class="folder-btn" id="folderBtn">폴더 선택</button>
+    </div>
+
+    <div class="save-result" id="saveResult"></div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
