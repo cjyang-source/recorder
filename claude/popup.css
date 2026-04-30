@@ -56,8 +56,39 @@ body {
   margin-bottom: 14px;
 }
 
+.btn-row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.folder-icon-btn {
+  width: 42px;
+  flex-shrink: 0;
+  border: 1px solid #4a4a6a;
+  border-radius: 8px;
+  background: #16213e;
+  color: #a0aec0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.folder-icon-btn:hover {
+  background: #2a2a4a;
+  color: #ffffff;
+  border-color: #6a6a9a;
+}
+
+.folder-icon-btn.has-folder {
+  border-color: #40916c;
+  color: #68d391;
+}
+
 .record-btn {
-  width: 100%;
+  flex: 1;
   padding: 10px;
   border: none;
   border-radius: 8px;
@@ -115,7 +146,7 @@ body {
 .folder-section {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
 }
 
 .folder-label {
@@ -126,27 +157,11 @@ body {
 }
 
 .folder-path {
-  font-size: 12px;
+  font-size: 11px;
   color: #a0aec0;
   word-break: break-all;
   min-height: 16px;
-}
-
-.folder-btn {
-  padding: 6px 10px;
-  border: 1px solid #4a4a6a;
-  border-radius: 6px;
-  background: transparent;
-  color: #a0aec0;
-  font-size: 12px;
-  cursor: pointer;
-  align-self: flex-start;
-  transition: background 0.2s, color 0.2s;
-}
-
-.folder-btn:hover {
-  background: #2a2a4a;
-  color: #ffffff;
+  line-height: 1.4;
 }
 
 .save-result {

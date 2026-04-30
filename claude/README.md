@@ -71,8 +71,9 @@ git clone https://github.com/cjyang-source/recorder.git
 | 항목 | 내용 |
 |------|------|
 | 저장 위치 | 선택한 OneDrive 폴더 / `recording_files/` |
-| 파일 형식 | WebM (audio/webm;codecs=opus) |
-| 파일명 예시 | `recording_20260430_143022.webm` |
+| 파일 형식 | WAV (PCM 16-bit, 16kHz, Mono) |
+| 파일명 예시 | `recording_20260430_143022.wav` |
+| STT 호환 | OpenAI Whisper, Google STT, Azure STT 등 모두 지원 |
 
 ---
 

@@ -38,7 +38,7 @@ const statusDot = document.getElementById('statusDot');
 const timerEl = document.getElementById('timer');
 const noticeEl = document.getElementById('notice');
 const folderPathEl = document.getElementById('folderPath');
-const folderBtn = document.getElementById('folderBtn');
+const folderIconBtn = document.getElementById('folderIconBtn');
 const saveResultEl = document.getElementById('saveResult');
 
 let timerInterval = null;
@@ -70,7 +70,6 @@ function updateUI() {
     recordBtn.disabled = !isMeetingTab;
     timerEl.textContent = '00:00:00';
   }
-
   noticeEl.classList.toggle('visible', !isMeetingTab && !isRecording);
 }
 
@@ -98,8 +97,10 @@ async function loadFolderPath() {
   const handle = await getStoredHandle().catch(() => null);
   if (handle) {
     folderPathEl.textContent = `${handle.name}/recording_files/`;
+    folderIconBtn.classList.add('has-folder');
   } else {
-    folderPathEl.textContent = '설정되지 않음';
+    folderPathEl.textContent = '설정되지 않음 — 폴더 버튼을 눌러 선택하세요';
+    folderIconBtn.classList.remove('has-folder');
   }
 }
 
@@ -108,6 +109,7 @@ async function selectFolder() {
     const handle = await window.showDirectoryPicker({ mode: 'readwrite' });
     await storeHandle(handle);
     folderPathEl.textContent = `${handle.name}/recording_files/`;
+    folderIconBtn.classList.add('has-folder');
     showSaveResult('저장 폴더가 설정되었습니다.', false);
   } catch (e) {
     if (e.name !== 'AbortError') {
@@ -152,7 +154,7 @@ recordBtn.addEventListener('click', async () => {
   }
 });
 
-folderBtn.addEventListener('click', selectFolder);
+folderIconBtn.addEventListener('click', selectFolder);
 
 chrome.storage.onChanged.addListener((changes) => {
   if (changes.lastSavedFile) {
