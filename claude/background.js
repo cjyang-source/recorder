@@ -1,5 +1,47 @@
 const OFFSCREEN_URL = chrome.runtime.getURL('offscreen.html');
 
+const MEETING_PATTERNS = [
+  /meet\.google\.com/,
+  /teams\.microsoft\.com/,
+  /teams\.live\.com/,
+  /app\.slack\.com/
+];
+
+function isMeetingUrl(url) {
+  if (!url) return false;
+  return MEETING_PATTERNS.some(p => p.test(url));
+}
+
+async function updateIconVisibility(tabId) {
+  try {
+    const tab = await chrome.tabs.get(tabId);
+    if (isMeetingUrl(tab.url)) {
+      chrome.action.show(tabId);
+    } else {
+      chrome.action.hide(tabId);
+    }
+  } catch (e) {}
+}
+
+// 탭 전환 시 아이콘 표시 여부 갱신
+chrome.tabs.onActivated.addListener(({ tabId }) => updateIconVisibility(tabId));
+
+// URL 변경 시 아이콘 표시 여부 갱신
+chrome.tabs.onUpdated.addListener((tabId, changeInfo) => {
+  if (changeInfo.url !== undefined || changeInfo.status === 'complete') {
+    updateIconVisibility(tabId);
+  }
+});
+
+// 확장 프로그램 시작 시 모든 탭에 초기 적용
+chrome.tabs.query({}, (tabs) => {
+  tabs.forEach(tab => {
+    if (tab.id && !isMeetingUrl(tab.url)) {
+      chrome.action.hide(tab.id);
+    }
+  });
+});
+
 let recordingState = {
   isRecording: false,
   tabId: null,

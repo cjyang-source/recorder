@@ -67,7 +67,7 @@ function updateUI() {
     btnIcon.textContent = '●';
     btnLabel.textContent = '녹음 시작';
     statusDot.classList.remove('recording');
-    recordBtn.disabled = !isMeetingTab;
+    recordBtn.disabled = false;
     timerEl.textContent = '00:00:00';
   }
   noticeEl.classList.toggle('visible', !isMeetingTab && !isRecording);
